@@ -1,0 +1,93 @@
+{
+  "id": "tenko.panel.assistant",
+  "name": "Cartographer menu",
+  "version": "0.4.2",
+  "description": "Arrange Cartographer and its Help tab: put the message box above or below the conversation, keep or leave out the welcome on an empty chat, choose what each message's heading shows and whether your messages offer the usage button, group Previous conversations by day, by where they live or in one list, choose what each conversation shows after its title, and use tighter cards with one-line rows. Order the conversation menu and add shortcuts to the message box and either end of a chat. Tenko keeps every message, conversation, model, approval and sign-in, and runs every action.",
+  "runtime": "wasm",
+  "component": "plugin.component.wasm",
+  "minApiVersion": "1.0.0",
+  "capabilities": {},
+  "contributes": {
+    "panelLayout": {
+      "widget": "tools",
+      "surface": "assistant"
+    },
+    "widgets": [
+      {
+        "id": "tools",
+        "label": "Cartographer menu",
+        "icon": "layout",
+        "menus": [
+          "panel"
+        ],
+        "formFactors": [
+          "desktop"
+        ]
+      }
+    ],
+    "settings": {
+      "fields": [
+        {
+          "id": "layout",
+          "type": "select",
+          "label": "Layout",
+          "default": "recent",
+          "options": [
+            {
+              "value": "recent",
+              "label": "Continue a chat"
+            },
+            {
+              "value": "models",
+              "label": "Model choice"
+            },
+            {
+              "value": "controls",
+              "label": "Review decisions"
+            }
+          ]
+        },
+        {
+          "id": "navigation",
+          "type": "select",
+          "label": "Chat navigation",
+          "default": "standard",
+          "options": [
+            {
+              "value": "standard",
+              "label": "Use the layout alone"
+            },
+            {
+              "value": "conversation",
+              "label": "Start and end of conversation"
+            },
+            {
+              "value": "composer",
+              "label": "Message box"
+            },
+            {
+              "value": "all",
+              "label": "All three shortcuts"
+            }
+          ]
+        }
+      ]
+    },
+    "orchestration": {
+      "intent": "cartographer",
+      "description": "Navigate Cartographer, its Help tab, the conversation menu and previous chats.",
+      "keywords": [
+        "cartographer",
+        "cartographer help",
+        "assistant menu",
+        "previous conversations",
+        "chat history",
+        "message box"
+      ],
+      "domains": [
+        "navigation",
+        "history"
+      ]
+    }
+  }
+}
