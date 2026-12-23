@@ -1,9 +1,22 @@
 {
   "id": "tenko.panel.assistant",
   "name": "Cartographer menu",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Arrange Cartographer and its Help tab: put the message box above or below the conversation, keep or leave out the welcome on an empty chat, choose what each message's heading shows and whether your messages offer the usage button, group Previous conversations by day, by where they live or in one list, choose what each conversation shows after its title, and use tighter cards with one-line rows. Order the conversation menu and add shortcuts to the message box and either end of a chat. Tenko keeps every message, conversation, model, approval and sign-in, and runs every action.",
   "runtime": "wasm",
+  "activation": {
+    "commands": [
+      "tools.open"
+    ]
+  },
+  "services": {
+    "required": [
+      "settings"
+    ],
+    "optional": [
+      "document"
+    ]
+  },
   "component": "plugin.component.wasm",
   "minApiVersion": "1.0.0",
   "capabilities": {},
